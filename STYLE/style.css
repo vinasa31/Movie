@@ -1914,3 +1914,532 @@ footer h2 {
     }
 
 }
+
+
+/* ==============================
+   LOGIN / SIGN UP PAGE  (login.html)
+
+   Every class here starts with "auth-" so these rules
+   cannot change the Home or Movie Detail pages.
+   Colours come from the site palette (:root at the top).
+============================== */
+
+.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    isolation: isolate;
+}
+
+/* Hero photo behind everything, faded dark like the home hero */
+.auth-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 78% 35%, rgba(0, 204, 153, 0.14), transparent 55%),
+        linear-gradient(to right, rgba(16, 16, 16, 0.96) 20%, rgba(16, 16, 16, 0.9) 100%),
+        url("../IMG/hiddenlove.jpg") center top / cover no-repeat;
+}
+
+/* The hidden attribute must always win on this page */
+.auth-page [hidden] {
+    display: none !important;
+}
+
+/* Screen-reader-only text (the form labels) */
+.auth-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.auth-page a.logo {
+    text-decoration: none;
+}
+
+/* Keyboard focus ring */
+.auth-page a:focus-visible,
+.auth-page button:focus-visible,
+.auth-page input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--Mint);
+    outline-offset: 2px;
+}
+
+
+/* ---------- Navbar buttons (Login / Sign Up) ---------- */
+
+.auth-nav-btn {
+    padding: 10px 20px;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--Mint);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.auth-nav-btn:hover {
+    background: rgba(0, 204, 153, 0.15);
+}
+
+.auth-nav-btn.is-active {
+    background: var(--Mint);
+    color: #000;
+}
+
+.auth-nav-btn.is-active:hover {
+    background: #00e6ad;
+}
+
+
+/* ---------- Page layout ---------- */
+
+.auth-main {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 110px 5% 50px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: center;
+    gap: 60px;
+}
+
+
+/* ---------- Left headline ---------- */
+
+.auth-intro h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.auth-intro h1 span {
+    color: var(--Mint);
+}
+
+.auth-intro p {
+    max-width: 420px;
+    margin-bottom: 28px;
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.auth-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 25px;
+    background: var(--Mint);
+    color: #000;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.auth-explore:hover {
+    background: #00e6ad;
+}
+
+
+/* ---------- Form card ---------- */
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+    padding: 35px 30px;
+
+    background: rgba(26, 26, 26, 0.92);
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.auth-card-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+
+    background: rgba(0, 204, 153, 0.12);
+    border: 1px solid rgba(0, 204, 153, 0.4);
+    border-radius: 50%;
+    color: var(--Mint);
+    font-size: 22px;
+}
+
+.auth-card h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    margin-bottom: 24px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.auth-form {
+    text-align: left;
+}
+
+
+/* ---------- Inputs ---------- */
+
+.auth-field {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.auth-field > i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 15px;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 13px 15px 13px 42px;
+
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field input::placeholder {
+    color: #888;
+}
+
+.auth-field input:focus {
+    border-color: var(--Mint);
+    box-shadow: 0 0 0 3px rgba(0, 204, 153, 0.18);
+}
+
+.auth-field:focus-within > i {
+    color: var(--Mint);
+}
+
+.auth-field input[aria-invalid="true"],
+.auth-field input[aria-invalid="true"]:focus {
+    border-color: #ff3b6b;
+}
+
+.auth-field input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(255, 59, 107, 0.2);
+}
+
+.auth-field.has-toggle input {
+    padding-right: 48px;
+}
+
+.auth-eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: #999;
+    font-size: 15px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.auth-eye:hover {
+    color: var(--Mint);
+}
+
+.auth-hint {
+    margin: -4px 0 14px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ---------- Remember me / Forgot password ---------- */
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 4px 0 18px;
+    font-size: 13px;
+}
+
+.auth-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.auth-remember input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--Mint);
+}
+
+/* A button that looks like a link */
+.auth-link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--Mint);
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- Messages ---------- */
+
+.auth-message {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-message.is-error {
+    color: #ff6b8a;
+    background: rgba(255, 59, 107, 0.1);
+    border-color: rgba(255, 59, 107, 0.4);
+}
+
+.auth-message.is-success {
+    color: var(--Mint);
+    background: rgba(0, 204, 153, 0.1);
+    border-color: rgba(0, 204, 153, 0.4);
+}
+
+.auth-message.is-info {
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #444;
+}
+
+
+/* ---------- Submit button ---------- */
+
+.auth-submit {
+    width: 100%;
+    padding: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--Mint);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.auth-submit:hover {
+    background: #00e6ad;
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ---------- "or" divider + social buttons ---------- */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 16px;
+    color: #888;
+    font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #333;
+}
+
+.auth-social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.auth-social-btn {
+    height: 42px;
+    padding: 0 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-social-btn:hover {
+    background: #2a2a2a;
+    border-color: var(--Mint);
+}
+
+.auth-social-btn i {
+    font-size: 16px;
+}
+
+.auth-switch {
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-switch .auth-link {
+    font-weight: bold;
+}
+
+
+/* ==============================
+   LOGIN PAGE - RESPONSIVE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .auth-nav-btn {
+        padding: 9px 15px;
+    }
+
+    .auth-main {
+        gap: 40px;
+    }
+}
+
+/* Tablet and phone: one column, form first */
+@media (max-width: 900px) {
+
+    .auth-main {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-content: start;
+        padding: 100px 5% 40px;
+        gap: 36px;
+    }
+
+    .auth-card {
+        order: -1;
+        justify-self: center;
+    }
+
+    .auth-intro {
+        text-align: center;
+    }
+
+    .auth-intro p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .auth-nav-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .auth-main {
+        padding-top: 90px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .auth-nav-btn {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .auth-main {
+        padding: 80px 4% 30px;
+        gap: 28px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 24px;
+    }
+
+    /* 16px stops iPhones from zooming in when an input is tapped */
+    .auth-field input {
+        font-size: 16px;
+    }
+
+    /* Icon-only social buttons when there is no room for labels */
+    .auth-social-btn span {
+        display: none;
+    }
+}
