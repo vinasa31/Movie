@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | TRIOFLEX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="STYLE/style.css?v=1.2">
+
+</head>
+
+<body class="auth-page">
+
+    <!-- ==============================
+         NAVIGATION (same bar as the other pages)
+    ============================== -->
+
+    <header class="navbar">
+
+        <a class="logo" href="home.html">TRIO<span>FLEX</span></a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="home.html#popular">Trending</a>
+            <a href="home.html#movies">Movies</a>
+            <a href="home.html#dramas">Dramas</a>
+            <a href="home.html#anime">Anime</a>
+        </nav>
+
+        <div class="nav-right">
+            <button type="button" class="auth-nav-btn is-active" data-auth-mode="login">Login</button>
+            <button type="button" class="auth-nav-btn" data-auth-mode="signup">Sign Up</button>
+        </div>
+
+    </header>
+
+    <!-- ==============================
+         LOGIN / SIGN UP
+    ============================== -->
+
+    <main class="auth-main">
+
+        <!-- Left: headline -->
+        <section class="auth-intro">
+
+            <h1>Watch Your Favorite <span>Movies</span></h1>
+
+            <p>Stream thousands of movies and TV shows anywhere, anytime.</p>
+
+            <a class="auth-explore" href="home.html">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Explore Now
+            </a>
+
+        </section>
+
+        <!-- Right: form card -->
+        <section class="auth-card" aria-labelledby="authTitle">
+
+            <div class="auth-card-icon" aria-hidden="true">
+                <i class="fa-solid fa-film"></i>
+            </div>
+
+            <h2 id="authTitle">Login</h2>
+            <p class="auth-subtitle" id="authSubtitle">Welcome back! Please login to continue.</p>
+
+            <form class="auth-form" id="authForm" novalidate>
+
+                <!-- Full name (Sign Up only) -->
+                <div class="auth-field" id="authNameField" hidden>
+                    <label class="auth-sr-only" for="authName">Full name</label>
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    <input type="text" id="authName" name="name" placeholder="Full Name" autocomplete="name" disabled>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-sr-only" for="authEmail">Email address</label>
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    <input type="email" id="authEmail" name="email" placeholder="Email Address" autocomplete="email" required>
+                </div>
+
+                <div class="auth-field has-toggle">
+                    <label class="auth-sr-only" for="authPassword">Password</label>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    <input type="password" id="authPassword" name="password" placeholder="Password" autocomplete="current-password" required>
+                    <button type="button" class="auth-eye" id="authEye" aria-label="Show password" aria-pressed="false">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Password rules (Sign Up only) -->
+                <p class="auth-hint" id="authHint" hidden>Use at least 8 characters with a letter, a number and a symbol.</p>
+
+                <!-- Remember me / Forgot password (Login only) -->
+                <div class="auth-options" id="authOptions">
+                    <label class="auth-remember">
+                        <input type="checkbox" id="authRemember" checked> Remember me
+                    </label>
+                    <button type="button" class="auth-link" id="authForgot">Forgot password?</button>
+                </div>
+
+                <!-- Errors and confirmations appear here -->
+                <p class="auth-message" id="authMessage" role="alert" hidden></p>
+
+                <button type="submit" class="auth-submit" id="authSubmit">
+                    <span id="authSubmitText">Login</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-divider"><span>or</span></div>
+
+            <div class="auth-social">
+                <button type="button" class="auth-social-btn" data-provider="Google" aria-label="Continue with Google">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i>
+                    <span>Google</span>
+                </button>
+
+                <button type="button" class="auth-social-btn" data-provider="Facebook" aria-label="Continue with Facebook">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    <span>Facebook</span>
+                </button>
+
+                <button type="button" class="auth-social-btn" data-provider="Apple" aria-label="Continue with Apple">
+                    <i class="fa-brands fa-apple" aria-hidden="true"></i>
+                    <span>Apple</span>
+                </button>
+            </div>
+
+            <p class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button type="button" class="auth-link" id="authSwitch" data-auth-mode="signup">Sign Up</button>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="JS/script.js"></script>
+
+</body>
+
+</html>

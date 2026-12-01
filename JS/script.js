@@ -153,7 +153,7 @@ function closeModal() {
 
 // Close popup when clicking outside
 
-document.getElementById("movieModal").addEventListener(
+document.getElementById("movieModal")?.addEventListener(
     "click",
     function(event) {
 
@@ -477,7 +477,7 @@ const sectionHeadings = {
     mylist: "My Watchlist"
 };
 
-searchInput.addEventListener("input", function() {
+searchInput?.addEventListener("input", function() {
 
     const keyword = this.value.toLowerCase().trim();
 
@@ -584,4 +584,530 @@ handleNavbarScroll();
 // START WEBSITE
 // =====================================
 
-loadMovies();
+if (document.querySelector(".movie-section")) {
+    loadMovies();
+}
+
+
+// =====================================
+// LOGIN / SIGN UP
+// =====================================
+// Accounts are saved in THIS browser only (localStorage).
+// That is fine for a class project, but it is not real security:
+// a real website needs a server to store and check passwords.
+
+const AUTH_USERS_KEY = "trioflexUsers";
+const AUTH_CURRENT_KEY = "trioflexCurrentUser";
+
+
+// ------------------------------
+// Saved accounts
+// ------------------------------
+
+function getAuthUsers() {
+
+    try {
+
+        const users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY));
+
+        return Array.isArray(users) ? users : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+function saveAuthUsers(users) {
+
+    localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+
+}
+
+
+// ------------------------------
+// Who is logged in
+// "Remember me" keeps the login after the browser closes
+// (localStorage). Without it, the login ends when the tab
+// closes (sessionStorage).
+// ------------------------------
+
+function getCurrentUser() {
+
+    try {
+
+        return JSON.parse(
+            sessionStorage.getItem(AUTH_CURRENT_KEY) ||
+            localStorage.getItem(AUTH_CURRENT_KEY)
+        );
+
+    } catch (error) {
+
+        return null;
+
+    }
+
+}
+
+function setCurrentUser(user, remember) {
+
+    // Never store the password data here, only name + email
+    const data = JSON.stringify({
+        fullName: user.fullName,
+        email: user.email
+    });
+
+    logoutUser();
+
+    (remember ? localStorage : sessionStorage).setItem(AUTH_CURRENT_KEY, data);
+
+}
+
+function logoutUser() {
+
+    try {
+
+        localStorage.removeItem(AUTH_CURRENT_KEY);
+        sessionStorage.removeItem(AUTH_CURRENT_KEY);
+
+    } catch (error) {
+
+        // Storage is blocked, nothing to remove
+
+    }
+
+}
+
+
+// ------------------------------
+// Password hashing
+// Passwords are saved as a salted SHA-256 hash, never as plain text.
+// ------------------------------
+
+function makeSalt() {
+
+    const bytes = new Uint8Array(16);
+
+    crypto.getRandomValues(bytes);
+
+    return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+
+}
+
+async function hashPassword(password, salt) {
+
+    const bytes = new TextEncoder().encode(salt + ":" + password);
+
+    // crypto.subtle only exists on https or localhost
+    if (window.crypto && crypto.subtle) {
+
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+
+        return Array.from(new Uint8Array(digest), b =>
+            b.toString(16).padStart(2, "0")
+        ).join("");
+
+    }
+
+    // Plain http on a network address (for example testing on a phone)
+    return sha256Fallback(bytes);
+
+}
+
+// Small SHA-256 used only when crypto.subtle is not available
+function sha256Fallback(bytes) {
+
+    // Constants = fractional parts of the cube / square roots of the first primes
+    const primes = [];
+
+    for (let n = 2; primes.length < 64; n++) {
+        if (primes.every(p => n % p)) primes.push(n);
+    }
+
+    const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+    const K = primes.map(p => frac(Math.cbrt(p)));
+    let H = primes.slice(0, 8).map(p => frac(Math.sqrt(p)));
+
+    // Pad the message to a multiple of 64 bytes
+    const length = bytes.length;
+    const padded = new Uint8Array(((length + 9 + 63) >> 6) << 6);
+    padded.set(bytes);
+    padded[length] = 0x80;
+
+    const view = new DataView(padded.buffer);
+    view.setUint32(padded.length - 8, Math.floor(length / 0x20000000));
+    view.setUint32(padded.length - 4, (length << 3) >>> 0);
+
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    const w = new Int32Array(64);
+
+    for (let i = 0; i < padded.length; i += 64) {
+
+        for (let t = 0; t < 16; t++) {
+            w[t] = view.getUint32(i + t * 4);
+        }
+
+        for (let t = 16; t < 64; t++) {
+            const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+            const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+        }
+
+        let [a, b, c, d, e, f, g, h] = H;
+
+        for (let t = 0; t < 64; t++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) | 0;
+
+            h = g; g = f; f = e; e = (d + t1) | 0;
+            d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+
+        H = [a, b, c, d, e, f, g, h].map((value, index) => (H[index] + value) | 0);
+
+    }
+
+    return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+
+}
+
+// Returns what is missing from a new password (empty list = OK)
+function getPasswordProblems(password) {
+
+    const problems = [];
+
+    if (password.length < 8) problems.push("at least 8 characters");
+    if (!/[A-Za-z]/.test(password)) problems.push("a letter");
+    if (!/[0-9]/.test(password)) problems.push("a number");
+    if (!/[^A-Za-z0-9]/.test(password)) problems.push("a symbol (like @ # $ !)");
+
+    return problems;
+
+}
+
+
+// ------------------------------
+// Navbar button on the Home page:
+// "Login" opens login.html, "Logout" signs out.
+// ------------------------------
+
+function initNavAuthButton() {
+
+    const button = document.getElementById("navLoginBtn");
+
+    if (!button) return;
+
+    const user = getCurrentUser();
+
+    if (user) {
+
+        button.textContent = "Logout";
+        button.title = "Signed in as " + (user.fullName || user.email);
+
+        button.addEventListener("click", function() {
+            logoutUser();
+            window.location.reload();
+        });
+
+    } else {
+
+        button.addEventListener("click", function() {
+            window.location.href = "login.html";
+        });
+
+    }
+
+}
+
+
+// ------------------------------
+// login.html
+// ------------------------------
+
+function initAuthPage() {
+
+    const form = document.getElementById("authForm");
+
+    // Not the login page, nothing to do
+    if (!form) return;
+
+    const byId = id => document.getElementById(id);
+
+    const title = byId("authTitle");
+    const subtitle = byId("authSubtitle");
+    const nameField = byId("authNameField");
+    const nameInput = byId("authName");
+    const emailInput = byId("authEmail");
+    const passwordInput = byId("authPassword");
+    const eyeButton = byId("authEye");
+    const hint = byId("authHint");
+    const options = byId("authOptions");
+    const remember = byId("authRemember");
+    const message = byId("authMessage");
+    const submitButton = byId("authSubmit");
+    const submitText = byId("authSubmitText");
+    const switchText = byId("authSwitchText");
+    const switchButton = byId("authSwitch");
+
+    // All the words that change between the two modes
+    const MODES = {
+        login: {
+            title: "Login",
+            subtitle: "Welcome back! Please login to continue.",
+            submit: "Login",
+            switchText: "Don't have an account?",
+            switchLabel: "Sign Up",
+            switchTo: "signup",
+            passwordType: "current-password"
+        },
+        signup: {
+            title: "Sign Up",
+            subtitle: "Create an account to start watching.",
+            submit: "Sign Up",
+            switchText: "Already have an account?",
+            switchLabel: "Login",
+            switchTo: "login",
+            passwordType: "new-password"
+        }
+    };
+
+    let mode = "login";
+
+
+    // ---------- messages ----------
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "auth-message is-" + type;
+        message.hidden = false;
+    }
+
+    function clearMessage() {
+        message.hidden = true;
+        message.textContent = "";
+    }
+
+    function clearInvalid() {
+        form.querySelectorAll("[aria-invalid]").forEach(field => {
+            field.removeAttribute("aria-invalid");
+        });
+    }
+
+    function setBusy(busy) {
+        submitButton.disabled = busy;
+    }
+
+    // Show an error, mark the field and put the cursor there
+    function fail(text, field) {
+        showMessage(text, "error");
+        setBusy(false);
+
+        if (field) {
+            field.setAttribute("aria-invalid", "true");
+            field.focus();
+        }
+    }
+
+
+    // ---------- Login <-> Sign Up ----------
+
+    function setMode(newMode) {
+
+        mode = newMode;
+
+        const text = MODES[mode];
+        const isSignUp = mode === "signup";
+
+        title.textContent = text.title;
+        subtitle.textContent = text.subtitle;
+        submitText.textContent = text.submit;
+        switchText.textContent = text.switchText;
+        switchButton.textContent = text.switchLabel;
+        switchButton.dataset.authMode = text.switchTo;
+
+        nameField.hidden = !isSignUp;
+        nameInput.disabled = !isSignUp;
+        hint.hidden = !isSignUp;
+        options.hidden = isSignUp;
+        passwordInput.autocomplete = text.passwordType;
+
+        // Highlight the matching button in the navbar
+        document.querySelectorAll(".auth-nav-btn").forEach(button => {
+            button.classList.toggle("is-active", button.dataset.authMode === mode);
+        });
+
+        clearMessage();
+        clearInvalid();
+
+    }
+
+    document.querySelectorAll("[data-auth-mode]").forEach(button => {
+        button.addEventListener("click", function() {
+            setMode(this.dataset.authMode);
+        });
+    });
+
+
+    // ---------- show / hide password ----------
+
+    eyeButton.addEventListener("click", function() {
+
+        const show = passwordInput.type === "password";
+        const icon = eyeButton.querySelector("i");
+
+        passwordInput.type = show ? "text" : "password";
+        icon.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+
+        eyeButton.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        eyeButton.setAttribute("aria-pressed", String(show));
+
+    });
+
+
+    // ---------- buttons that are not connected yet ----------
+
+    byId("authForgot").addEventListener("click", function() {
+        showMessage("Password reset isn't available yet.", "info");
+    });
+
+    document.querySelectorAll(".auth-social-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            showMessage(this.dataset.provider + " sign-in isn't available yet.", "info");
+        });
+    });
+
+    // Remove the red border as soon as the person starts fixing a field
+    form.addEventListener("input", function(event) {
+        event.target.removeAttribute("aria-invalid");
+    });
+
+
+    // ---------- Sign Up ----------
+
+    async function handleSignUp(name, email, password) {
+
+        const problems = getPasswordProblems(password);
+
+        if (problems.length > 0) {
+            return fail("Password needs " + problems.join(", ") + ".", passwordInput);
+        }
+
+        const users = getAuthUsers();
+
+        if (users.some(user => user.email === email)) {
+            return fail("An account with this email already exists. Try logging in.", emailInput);
+        }
+
+        const salt = makeSalt();
+
+        users.push({
+            fullName: name,
+            email: email,
+            salt: salt,
+            hash: await hashPassword(password, salt)
+        });
+
+        saveAuthUsers(users);
+
+        // Go back to the Login form with the email filled in
+        nameInput.value = "";
+        passwordInput.value = "";
+        setMode("login");
+        emailInput.value = email;
+        setBusy(false);
+        showMessage("Account created! Please log in.", "success");
+        passwordInput.focus();
+
+    }
+
+
+    // ---------- Login ----------
+
+    async function handleLogin(email, password) {
+
+        const user = getAuthUsers().find(item => item.email === email);
+
+        const passwordOk = user &&
+            (await hashPassword(password, user.salt)) === user.hash;
+
+        // Same message for "no such email" and "wrong password"
+        if (!passwordOk) {
+            return fail("Incorrect email or password.", passwordInput);
+        }
+
+        setCurrentUser(user, remember.checked);
+
+        const firstName = (user.fullName || "").split(" ")[0];
+
+        showMessage(
+            "Welcome back" + (firstName ? ", " + firstName : "") +
+            "! Taking you to the movies...",
+            "success"
+        );
+
+        setTimeout(function() {
+            window.location.href = "home.html";
+        }, 900);
+
+    }
+
+
+    // ---------- Submit (button click OR pressing Enter) ----------
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        clearMessage();
+        clearInvalid();
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        if (mode === "signup" && !name) {
+            return fail("Please enter your full name.", nameInput);
+        }
+
+        if (!email || !emailInput.checkValidity()) {
+            return fail("Please enter a valid email address.", emailInput);
+        }
+
+        if (!password) {
+            return fail("Please enter your password.", passwordInput);
+        }
+
+        setBusy(true);
+
+        try {
+
+            if (mode === "signup") {
+                await handleSignUp(name, email, password);
+            } else {
+                await handleLogin(email, password);
+            }
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            fail("Something went wrong. Please try again.");
+
+        }
+
+    });
+
+
+    // login.html#signup opens the Sign Up form directly
+    setMode(window.location.hash === "#signup" ? "signup" : "login");
+
+}
+
+initNavAuthButton();
+initAuthPage();
