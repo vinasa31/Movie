@@ -84,13 +84,11 @@ function renderMovies(container, movies) {
         const favoriteBtn = document.createElement("button");
 
         favoriteBtn.className = "favorite-btn";
+        favoriteBtn.dataset.movieId = movie.id;
 
         // Check whether this movie is already favorited
         favoriteBtn.innerHTML = isFavorite(movie.id) ? "♥" : "♡";
-
-        if (isFavorite(movie.id)) {
-        favoriteBtn.classList.add("active");
-        }
+        favoriteBtn.classList.toggle("active", isFavorite(movie.id));
 
         // Favorite button click
         favoriteBtn.addEventListener("click", function(event) {
@@ -100,17 +98,23 @@ function renderMovies(container, movies) {
 
          toggleFavorite(movie.id);
 
-         // Update the heart
-        favoriteBtn.innerHTML = isFavorite(movie.id) ? "♥" : "♡";
-
-        favoriteBtn.classList.toggle("active", isFavorite(movie.id));
-
-        // Refresh My Watchlist
+        // Refresh My Watchlist, then every heart on the page
         renderMyList();
-
+        updateFavoriteButtons();
     });
     poster.appendChild(favoriteBtn);
+    // Make every heart on the page match what is saved
+    function updateFavoriteButtons() {
+        document.querySelectorAll(".favorite-btn").forEach(btn => {
 
+            const favorited = isFavorite(btn.dataset.movieId);
+    
+            btn.innerHTML = favorited ? "♥    " : "♡";
+            btn.classList.toggle("active", favorited);
+
+    });
+
+}
         // Create movie information
         const cardInfo = document.createElement("div");
         cardInfo.className = "card-info";
@@ -1111,3 +1115,62 @@ function initAuthPage() {
 
 initNavAuthButton();
 initAuthPage();
+
+
+function initNavScrollCenter() {
+
+    const navLinks = document.querySelectorAll(".navbar nav a");
+
+    if (navLinks.length === 0) return;
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            const hash = this.getAttribute("href");
+
+            // "Home" link -> scroll back to the top
+            if (!hash || hash === "#") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            const target = document.querySelector(hash);
+
+            if (!target) return;
+
+            // If a genre filter or search is hiding the sections,
+            // go back to "All" first so the section is visible again
+            if (target.offsetParent === null) {
+                document
+                    .querySelector('.genre-card[data-genre="All"]')
+                    ?.click();
+            }
+
+            const headerHeight = navbar ? navbar.offsetHeight : 75;
+            const visibleHeight = window.innerHeight - headerHeight;
+            const rect = target.getBoundingClientRect();
+
+            // Centered in the space under the navbar.
+            // If the section is taller than the screen, align it
+            // just under the navbar instead.
+            const gap = rect.height < visibleHeight
+                ? (visibleHeight - rect.height) / 2
+                : 10;
+
+            const top = window.scrollY + rect.top - headerHeight - gap;
+
+            window.scrollTo({
+                top: Math.max(0, top),
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+}
+
+initNavScrollCenter();
