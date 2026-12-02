@@ -1,151 +1,120 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login | TRIOFLEX</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="STYLE/style.css?v=1.2">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieFlix - Login</title>
+  <link rel="stylesheet" href="STYLE/style2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body class="auth-page">
+<body>
 
-    <!-- ==============================
-         NAVIGATION (same bar as the other pages)
-    ============================== -->
+  <!-- របារខាងលើ -->
+  <div class="navbar">
 
-    <header class="navbar">
+    <div class="menu">
+      <a href="" class="home-link">Home</a>
+      <a href="" class="home-link">Trending</a>
+      <a href="" class="home-link">Movies</a>
+      <a href="" class="home-link">Dramas</a>
+      <a href="" class="home-link">Anime</a>
+    </div>
+    <div class="logo"> <span class="trio">TRIO</span>FLEX</div>
+    <div class="nav-buttons">
+      <button class="btn-login-nav active" onclick="showLogin()">Login</button>
+      <button class="btn-signup-nav" onclick="showSignUp()">Sign Up</button>
+    </div>
+  </div>
 
-        <a class="logo" href="home.html">TRIO<span>FLEX</span></a>
+  <!-- ផ្នែកកណ្តាល -->
+  <div class="main-container">
 
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="home.html#popular">Trending</a>
-            <a href="home.html#movies">Movies</a>
-            <a href="home.html#dramas">Dramas</a>
-            <a href="home.html#anime">Anime</a>
-        </nav>
+    <!-- អក្សរខាងឆ្វេង -->
+    <div class="left-text">
+      <h1>Watch Your<br>Favorite <span>Movies</span><br></h1>
+      <p>Stream thousands of movies and TV shows <br> anywhere, anytime.</p>
+      <button class="btn-explore" onclick="exploreClick()">▶ Explore Now</button>
+    </div>
 
-        <div class="nav-right">
-            <button type="button" class="auth-nav-btn is-active" data-auth-mode="login">Login</button>
-            <button type="button" class="auth-nav-btn" data-auth-mode="signup">Sign Up</button>
+    <!-- ប្រអប់ Login / Sign Up -->
+    <div class="login-box">
+      <div class="box-icon"><i class="fa-solid fa-film"></i></div>
+      <h2 class="login" id="form-title">Login</h2>
+      <p class="subtitle" id="form-subtitle">Welcome back! Please login to continue.</p>
+
+      <form id="auth-form" novalidate onsubmit="handleFormSubmit(event)">
+        <!-- ប្រអប់ឈ្មោះ (លាក់ទុកពេលនៅផ្ទាំង Login) -->
+        <div class="input-group" id="name-group" style="display: none;">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" id="username" placeholder=" Full Name">
+          <span class="error-msg" id="name-error"></span>
         </div>
 
-    </header>
+        <div class="input-group">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="email" placeholder=" Email Address">
+          <span class="error-msg" id="email-error"></span>
+        </div>
 
-    <!-- ==============================
-         LOGIN / SIGN UP
-    ============================== -->
+        <div class="input-group password-box">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="password" placeholder=" Password">
+          <span class="toggle-eye">
+            <i class="fa-solid fa-eye" style="display: none;"></i>
+            <i class="fa-solid fa-eye-slash"></i>
+          </span>
+          <span class="error-msg" id="password-error"></span>
+        </div>
 
-    <main class="auth-main">
+        <div class="options" id="login-options">
+          <label class="remember">
+            <input type="checkbox" checked> <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot" onclick="showUnavailable(event, 'forgot')"><span>Forgot password?</span></a>
+        </div>
 
-        <!-- Left: headline -->
-        <section class="auth-intro">
+        <!-- ប្រអប់ជូនដំណឹងនៅខាងក្នុង Form លើប៊ូតុង Login -->
+        <div id="feature-alert" class="feature-alert" style="display: none;">
+          <span id="feature-alert-text"></span>
+        </div>
 
-            <h1>Watch Your Favorite <span>Movies</span></h1>
+        <button type="submit" class="btn-submit" id="submit-btn">Login ➔</button>
+      </form>
 
-            <p>Stream thousands of movies and TV shows anywhere, anytime.</p>
+      <div class="divider">or</div>
 
-            <a class="auth-explore" href="home.html">
-                <i class="fa-solid fa-play" aria-hidden="true"></i> Explore Now
-            </a>
+      <div class="social-buttons">
+        <a href="#" class="social-btn" onclick="showUnavailable(event, 'google')">
+          <img
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/3840px-Google_%22G%22_logo.svg.png"
+            alt="Google Logo" class="social-icon">
+          <span class="text">Google</span>
+        </a>
 
-        </section>
+        <a href="#" class="social-btn" onclick="showUnavailable(event, 'facebook')">
+          <img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook Logo"
+            class="socialfb-icon">
+          <span class="text">Facebook</span>
+        </a>
 
-        <!-- Right: form card -->
-        <section class="auth-card" aria-labelledby="authTitle">
+        <a href="#" class="social-btn" onclick="showUnavailable(event, 'apple')">
+          <i class="fa-brands fa-apple"></i>
+          <span class="text">Apple</span>
+        </a>
+      </div>
 
-            <div class="auth-card-icon" aria-hidden="true">
-                <i class="fa-solid fa-film"></i>
-            </div>
+      <div class="signup-link">
+        <span id="switch-text">Don't have an account?</span>
+        <a href="#" id="switch-link" onclick="toggleFormMode(event)">Sign Up</a>
+      </div>
+    </div>
 
-            <h2 id="authTitle">Login</h2>
-            <p class="auth-subtitle" id="authSubtitle">Welcome back! Please login to continue.</p>
+  </div>
 
-            <form class="auth-form" id="authForm" novalidate>
-
-                <!-- Full name (Sign Up only) -->
-                <div class="auth-field" id="authNameField" hidden>
-                    <label class="auth-sr-only" for="authName">Full name</label>
-                    <i class="fa-regular fa-user" aria-hidden="true"></i>
-                    <input type="text" id="authName" name="name" placeholder="Full Name" autocomplete="name" disabled>
-                </div>
-
-                <div class="auth-field">
-                    <label class="auth-sr-only" for="authEmail">Email address</label>
-                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                    <input type="email" id="authEmail" name="email" placeholder="Email Address" autocomplete="email" required>
-                </div>
-
-                <div class="auth-field has-toggle">
-                    <label class="auth-sr-only" for="authPassword">Password</label>
-                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                    <input type="password" id="authPassword" name="password" placeholder="Password" autocomplete="current-password" required>
-                    <button type="button" class="auth-eye" id="authEye" aria-label="Show password" aria-pressed="false">
-                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <!-- Password rules (Sign Up only) -->
-                <p class="auth-hint" id="authHint" hidden>Use at least 8 characters with a letter, a number and a symbol.</p>
-
-                <!-- Remember me / Forgot password (Login only) -->
-                <div class="auth-options" id="authOptions">
-                    <label class="auth-remember">
-                        <input type="checkbox" id="authRemember" checked> Remember me
-                    </label>
-                    <button type="button" class="auth-link" id="authForgot">Forgot password?</button>
-                </div>
-
-                <!-- Errors and confirmations appear here -->
-                <p class="auth-message" id="authMessage" role="alert" hidden></p>
-
-                <button type="submit" class="auth-submit" id="authSubmit">
-                    <span id="authSubmitText">Login</span>
-                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </button>
-
-            </form>
-
-            <div class="auth-divider"><span>or</span></div>
-
-            <div class="auth-social">
-                <button type="button" class="auth-social-btn" data-provider="Google" aria-label="Continue with Google">
-                    <i class="fa-brands fa-google" aria-hidden="true"></i>
-                    <span>Google</span>
-                </button>
-
-                <button type="button" class="auth-social-btn" data-provider="Facebook" aria-label="Continue with Facebook">
-                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-                    <span>Facebook</span>
-                </button>
-
-                <button type="button" class="auth-social-btn" data-provider="Apple" aria-label="Continue with Apple">
-                    <i class="fa-brands fa-apple" aria-hidden="true"></i>
-                    <span>Apple</span>
-                </button>
-            </div>
-
-            <p class="auth-switch">
-                <span id="authSwitchText">Don't have an account?</span>
-                <button type="button" class="auth-link" id="authSwitch" data-auth-mode="signup">Sign Up</button>
-            </p>
-
-        </section>
-
-    </main>
-
-    <script src="JS/script.js"></script>
-
+  <script src="JS/script.js"></script>
 </body>
 
 </html>
