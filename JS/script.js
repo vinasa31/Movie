@@ -592,585 +592,272 @@ if (document.querySelector(".movie-section")) {
     loadMovies();
 }
 
+console.log("script.js loaded!");
 
-// =====================================
-// LOGIN / SIGN UP
-// =====================================
-// Accounts are saved in THIS browser only (localStorage).
-// That is fine for a class project, but it is not real security:
-// a real website needs a server to store and check passwords.
+let isLoginMode = true;
+let featureAlertTimer;
 
-const AUTH_USERS_KEY = "trioflexUsers";
-const AUTH_CURRENT_KEY = "trioflexCurrentUser";
+function showFormAlert(message, isSuccess = false) {
+  const alertBox = document.getElementById("feature-alert");
+  const alertText = document.getElementById("feature-alert-text");
+  if (!alertBox || !alertText) return;
 
+  alertText.innerText = message;
+  alertBox.style.display = "block";
 
-// ------------------------------
-// Saved accounts
-// ------------------------------
+  if (isSuccess) {
+    alertBox.style.borderColor = "#38e48e";
+    alertBox.style.backgroundColor = "rgba(56, 228, 142, 0.14)";
+    alertText.style.color = "#38e48e";
+  } else {
+    alertBox.style.borderColor = "rgba(255, 255, 255, 0.14)";
+    alertBox.style.backgroundColor = "rgba(255, 255, 255, 0.06)";
+    alertText.style.color = "#e2e5ee";
+  }
 
-function getAuthUsers() {
+  clearTimeout(featureAlertTimer);
+  featureAlertTimer = setTimeout(function () {
+    alertBox.style.display = "none";
+  }, 3500);
+}
 
-    try {
+document.addEventListener("DOMContentLoaded", function () {
+  // បង្ហាញ ឬលាក់ពាក្យសម្ងាត់
+  const toggleEye = document.querySelector(".toggle-eye");
+  const passwordInput = document.getElementById("password");
+  const eyeIcon = document.querySelector(".fa-eye");
+  const eyeSlashIcon = document.querySelector(".fa-eye-slash");
 
-        const users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY));
+  if (toggleEye && passwordInput) {
+    toggleEye.addEventListener("click", function () {
+      const isHidden = passwordInput.type === "password";
+      if (isHidden) {
+        passwordInput.type = "text";
+        if (eyeIcon) eyeIcon.style.display = "inline-block";
+        if (eyeSlashIcon) eyeSlashIcon.style.display = "none";
+      } else {
+        passwordInput.type = "password";
+        if (eyeSlashIcon) eyeSlashIcon.style.display = "inline-block";
+        if (eyeIcon) eyeIcon.style.display = "none";
+      }
+    });
+  }
 
-        return Array.isArray(users) ? users : [];
+  const usernameInput = document.getElementById("username");
+  const emailInput = document.getElementById("email");
+  const nameError = document.getElementById("name-error");
+  const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
 
-    } catch (error) {
-
-        return [];
-
+  // លុបពណ៌ក្រហម និងសារ error ពេលកំពុងវាយអក្សរ
+  [
+    [usernameInput, nameError],
+    [emailInput, emailError],
+    [passwordInput, passwordError],
+  ].forEach(function ([inputEl, errorEl]) {
+    if (inputEl) {
+      inputEl.addEventListener("input", function () {
+        inputEl.classList.remove("error");
+        if (errorEl) errorEl.innerText = "";
+      });
     }
+  });
+});
 
+function showFieldError(inputEl, errorEl, message) {
+  if (inputEl) inputEl.classList.add("error");
+  if (errorEl) errorEl.innerText = message;
 }
 
-function saveAuthUsers(users) {
+function clearAllErrors() {
+  const usernameInput = document.getElementById("username");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const nameError = document.getElementById("name-error");
+  const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
 
-    localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
-
+  [
+    [usernameInput, nameError],
+    [emailInput, emailError],
+    [passwordInput, passwordError],
+  ].forEach(function ([inputEl, errorEl]) {
+    if (inputEl) inputEl.classList.remove("error");
+    if (errorEl) errorEl.innerText = "";
+  });
 }
 
+// ប្តូរទៅផ្ទាំង Login
+function showLogin() {
+  isLoginMode = true;
+  clearAllErrors();
 
-// ------------------------------
-// Who is logged in
-// "Remember me" keeps the login after the browser closes
-// (localStorage). Without it, the login ends when the tab
-// closes (sessionStorage).
-// ------------------------------
+  const loginBtn = document.querySelector(".btn-login-nav");
+  const signupBtn = document.querySelector(".btn-signup-nav");
+  if (loginBtn) loginBtn.classList.add("active");
+  if (signupBtn) signupBtn.classList.remove("active");
 
-function getCurrentUser() {
+  const title = document.getElementById("form-title");
+  const subtitle = document.getElementById("form-subtitle");
+  const nameGroup = document.getElementById("name-group");
+  const loginOptions = document.getElementById("login-options");
+  const submitBtn = document.getElementById("submit-btn");
+  const switchText = document.getElementById("switch-text");
+  const switchLink = document.getElementById("switch-link");
 
-    try {
-
-        return JSON.parse(
-            sessionStorage.getItem(AUTH_CURRENT_KEY) ||
-            localStorage.getItem(AUTH_CURRENT_KEY)
-        );
-
-    } catch (error) {
-
-        return null;
-
-    }
-
+  if (title) title.innerText = "Login";
+  if (subtitle) subtitle.innerText = "Welcome back! Please login to continue.";
+  if (nameGroup) nameGroup.style.display = "none";
+  if (loginOptions) loginOptions.style.display = "block";
+  if (submitBtn) submitBtn.innerText = "Login ➔";
+  if (switchText) switchText.innerText = "Don't have an account?";
+  if (switchLink) switchLink.innerText = "Sign Up";
 }
 
-function setCurrentUser(user, remember) {
+// ប្តូរទៅផ្ទាំង Sign Up
+function showSignUp() {
+  isLoginMode = false;
+  clearAllErrors();
 
-    // Never store the password data here, only name + email
-    const data = JSON.stringify({
-        fullName: user.fullName,
-        email: user.email
+  const loginBtn = document.querySelector(".btn-login-nav");
+  const signupBtn = document.querySelector(".btn-signup-nav");
+  if (signupBtn) signupBtn.classList.add("active");
+  if (loginBtn) loginBtn.classList.remove("active");
+
+  const title = document.getElementById("form-title");
+  const subtitle = document.getElementById("form-subtitle");
+  const nameGroup = document.getElementById("name-group");
+  const loginOptions = document.getElementById("login-options");
+  const submitBtn = document.getElementById("submit-btn");
+  const switchText = document.getElementById("switch-text");
+  const switchLink = document.getElementById("switch-link");
+
+  if (title) title.innerText = "Sign Up";
+  if (subtitle) subtitle.innerText = "Create an account to start watching.";
+  if (nameGroup) nameGroup.style.display = "block";
+  if (loginOptions) loginOptions.style.display = "none";
+  if (submitBtn) submitBtn.innerText = "Sign Up ➔";
+  if (switchText) switchText.innerText = "Already have an account?";
+  if (switchLink) switchLink.innerText = "Login";
+}
+
+// ចុចប្តូររវាង Login និង Sign Up នៅខាងក្រោមប្រអប់
+function toggleFormMode(event) {
+  if (event) event.preventDefault();
+  if (isLoginMode) {
+    showSignUp();
+  } else {
+    showLogin();
+  }
+}
+
+function getUsers() {
+  const data = localStorage.getItem("users");
+  return data ? JSON.parse(data) : [];
+}
+
+function saveUsers(users) {
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+// ពេលចុចប៊ូតុង Submit
+function handleFormSubmit(event) {
+  if (event) event.preventDefault();
+  clearAllErrors();
+
+  const usernameInput = document.getElementById("username");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const nameError = document.getElementById("name-error");
+  const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
+
+  let hasError = false;
+  const fullName = usernameInput ? usernameInput.value.trim() : "";
+  const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+  const password = passwordInput ? passwordInput.value : "";
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!isLoginMode && fullName === "") {
+    showFieldError(usernameInput, nameError, "សូមបញ្ចូលឈ្មោះរបស់អ្នក");
+    hasError = true;
+  }
+
+  if (email === "") {
+    showFieldError(emailInput, emailError, "សូមបញ្ចូលអ៊ីមែល (Email)");
+    hasError = true;
+  } else if (!emailPattern.test(email)) {
+    showFieldError(emailInput, emailError, "ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវទេ");
+    hasError = true;
+  }
+
+  const pwErrors = [];
+  if (password.length < 8) pwErrors.push("យ៉ាងហោចណាស់ ៨ តួអក្សរ");
+  if (!/[A-Za-z]/.test(password)) pwErrors.push("មានអក្សរ (A-Z / a-z)");
+  if (!/[0-9]/.test(password)) pwErrors.push("មានលេខ (0-9)");
+  if (!/[^A-Za-z0-9]/.test(password)) pwErrors.push("មានសញ្ញាពិសេស (@, #, $, !)");
+
+  if (password === "") {
+    showFieldError(passwordInput, passwordError, "សូមបញ្ចូលពាក្យសម្ងាត់ (Password)");
+    hasError = true;
+  } else if (pwErrors.length > 0) {
+    showFieldError(passwordInput, passwordError, "ពាក្យសម្ងាត់ត្រូវ៖ " + pwErrors.join(", "));
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  if (!isLoginMode) {
+    const users = getUsers();
+    const exists = users.some(function (u) {
+      return u.email === email;
     });
 
-    logoutUser();
-
-    (remember ? localStorage : sessionStorage).setItem(AUTH_CURRENT_KEY, data);
-
-}
-
-function logoutUser() {
-
-    try {
-
-        localStorage.removeItem(AUTH_CURRENT_KEY);
-        sessionStorage.removeItem(AUTH_CURRENT_KEY);
-
-    } catch (error) {
-
-        // Storage is blocked, nothing to remove
-
+    if (exists) {
+      showFieldError(emailInput, emailError, "Email នេះមានគណនីរួចហើយ!");
+      return;
     }
 
-}
-
-
-// ------------------------------
-// Password hashing
-// Passwords are saved as a salted SHA-256 hash, never as plain text.
-// ------------------------------
-
-function makeSalt() {
-
-    const bytes = new Uint8Array(16);
-
-    crypto.getRandomValues(bytes);
-
-    return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
-
-}
-
-async function hashPassword(password, salt) {
-
-    const bytes = new TextEncoder().encode(salt + ":" + password);
-
-    // crypto.subtle only exists on https or localhost
-    if (window.crypto && crypto.subtle) {
-
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
-
-        return Array.from(new Uint8Array(digest), b =>
-            b.toString(16).padStart(2, "0")
-        ).join("");
-
-    }
-
-    // Plain http on a network address (for example testing on a phone)
-    return sha256Fallback(bytes);
-
-}
-
-// Small SHA-256 used only when crypto.subtle is not available
-function sha256Fallback(bytes) {
-
-    // Constants = fractional parts of the cube / square roots of the first primes
-    const primes = [];
-
-    for (let n = 2; primes.length < 64; n++) {
-        if (primes.every(p => n % p)) primes.push(n);
-    }
-
-    const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
-    const K = primes.map(p => frac(Math.cbrt(p)));
-    let H = primes.slice(0, 8).map(p => frac(Math.sqrt(p)));
-
-    // Pad the message to a multiple of 64 bytes
-    const length = bytes.length;
-    const padded = new Uint8Array(((length + 9 + 63) >> 6) << 6);
-    padded.set(bytes);
-    padded[length] = 0x80;
-
-    const view = new DataView(padded.buffer);
-    view.setUint32(padded.length - 8, Math.floor(length / 0x20000000));
-    view.setUint32(padded.length - 4, (length << 3) >>> 0);
-
-    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-    const w = new Int32Array(64);
-
-    for (let i = 0; i < padded.length; i += 64) {
-
-        for (let t = 0; t < 16; t++) {
-            w[t] = view.getUint32(i + t * 4);
-        }
-
-        for (let t = 16; t < 64; t++) {
-            const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
-            const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
-            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-        }
-
-        let [a, b, c, d, e, f, g, h] = H;
-
-        for (let t = 0; t < 64; t++) {
-            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-            const ch = (e & f) ^ (~e & g);
-            const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
-            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const t2 = (S0 + maj) | 0;
-
-            h = g; g = f; f = e; e = (d + t1) | 0;
-            d = c; c = b; b = a; a = (t1 + t2) | 0;
-        }
-
-        H = [a, b, c, d, e, f, g, h].map((value, index) => (H[index] + value) | 0);
-
-    }
-
-    return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
-
-}
-
-// Returns what is missing from a new password (empty list = OK)
-function getPasswordProblems(password) {
-
-    const problems = [];
-
-    if (password.length < 8) problems.push("at least 8 characters");
-    if (!/[A-Za-z]/.test(password)) problems.push("a letter");
-    if (!/[0-9]/.test(password)) problems.push("a number");
-    if (!/[^A-Za-z0-9]/.test(password)) problems.push("a symbol (like @ # $ !)");
-
-    return problems;
-
-}
-
-
-// ------------------------------
-// Navbar button on the Home page:
-// "Login" opens login.html, "Logout" signs out.
-// ------------------------------
-
-function initNavAuthButton() {
-
-    const button = document.getElementById("navLoginBtn");
-
-    if (!button) return;
-
-    const user = getCurrentUser();
-
-    if (user) {
-
-        button.textContent = "Logout";
-        button.title = "Signed in as " + (user.fullName || user.email);
-
-        button.addEventListener("click", function() {
-            logoutUser();
-            window.location.reload();
-        });
-
-    } else {
-
-        button.addEventListener("click", function() {
-            window.location.href = "login.html";
-        });
-
-    }
-
-}
-
-
-// ------------------------------
-// login.html
-// ------------------------------
-
-function initAuthPage() {
-
-    const form = document.getElementById("authForm");
-
-    // Not the login page, nothing to do
-    if (!form) return;
-
-    const byId = id => document.getElementById(id);
-
-    const title = byId("authTitle");
-    const subtitle = byId("authSubtitle");
-    const nameField = byId("authNameField");
-    const nameInput = byId("authName");
-    const emailInput = byId("authEmail");
-    const passwordInput = byId("authPassword");
-    const eyeButton = byId("authEye");
-    const hint = byId("authHint");
-    const options = byId("authOptions");
-    const remember = byId("authRemember");
-    const message = byId("authMessage");
-    const submitButton = byId("authSubmit");
-    const submitText = byId("authSubmitText");
-    const switchText = byId("authSwitchText");
-    const switchButton = byId("authSwitch");
-
-    // All the words that change between the two modes
-    const MODES = {
-        login: {
-            title: "Login",
-            subtitle: "Welcome back! Please login to continue.",
-            submit: "Login",
-            switchText: "Don't have an account?",
-            switchLabel: "Sign Up",
-            switchTo: "signup",
-            passwordType: "current-password"
-        },
-        signup: {
-            title: "Sign Up",
-            subtitle: "Create an account to start watching.",
-            submit: "Sign Up",
-            switchText: "Already have an account?",
-            switchLabel: "Login",
-            switchTo: "login",
-            passwordType: "new-password"
-        }
-    };
-
-    let mode = "login";
-
-
-    // ---------- messages ----------
-
-    function showMessage(text, type) {
-        message.textContent = text;
-        message.className = "auth-message is-" + type;
-        message.hidden = false;
-    }
-
-    function clearMessage() {
-        message.hidden = true;
-        message.textContent = "";
-    }
-
-    function clearInvalid() {
-        form.querySelectorAll("[aria-invalid]").forEach(field => {
-            field.removeAttribute("aria-invalid");
-        });
-    }
-
-    function setBusy(busy) {
-        submitButton.disabled = busy;
-    }
-
-    // Show an error, mark the field and put the cursor there
-    function fail(text, field) {
-        showMessage(text, "error");
-        setBusy(false);
-
-        if (field) {
-            field.setAttribute("aria-invalid", "true");
-            field.focus();
-        }
-    }
-
-
-    // ---------- Login <-> Sign Up ----------
-
-    function setMode(newMode) {
-
-        mode = newMode;
-
-        const text = MODES[mode];
-        const isSignUp = mode === "signup";
-
-        title.textContent = text.title;
-        subtitle.textContent = text.subtitle;
-        submitText.textContent = text.submit;
-        switchText.textContent = text.switchText;
-        switchButton.textContent = text.switchLabel;
-        switchButton.dataset.authMode = text.switchTo;
-
-        nameField.hidden = !isSignUp;
-        nameInput.disabled = !isSignUp;
-        hint.hidden = !isSignUp;
-        options.hidden = isSignUp;
-        passwordInput.autocomplete = text.passwordType;
-
-        // Highlight the matching button in the navbar
-        document.querySelectorAll(".auth-nav-btn").forEach(button => {
-            button.classList.toggle("is-active", button.dataset.authMode === mode);
-        });
-
-        clearMessage();
-        clearInvalid();
-
-    }
-
-    document.querySelectorAll("[data-auth-mode]").forEach(button => {
-        button.addEventListener("click", function() {
-            setMode(this.dataset.authMode);
-        });
+    users.push({
+      fullName: fullName,
+      email: email,
+      password: password,
     });
+    saveUsers(users);
 
+    if (passwordInput) passwordInput.value = "";
+    showLogin();
+    showFormAlert("Sign Up បានជោគជ័យ! សូមបញ្ចូលគណនីដើម្បី Login។", true);
+    return;
+  }
 
-    // ---------- show / hide password ----------
+  const users = getUsers();
+  const matchedUser = users.find(function (u) {
+    return u.email === email && u.password === password;
+  });
 
-    eyeButton.addEventListener("click", function() {
+  if (!matchedUser) {
+    showFieldError(passwordInput, passwordError, "Email ឬ Password មិនត្រឹមត្រូវទេ!");
+    return;
+  }
 
-        const show = passwordInput.type === "password";
-        const icon = eyeButton.querySelector("i");
-
-        passwordInput.type = show ? "text" : "password";
-        icon.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
-
-        eyeButton.setAttribute("aria-label", show ? "Hide password" : "Show password");
-        eyeButton.setAttribute("aria-pressed", String(show));
-
-    });
-
-
-    // ---------- buttons that are not connected yet ----------
-
-    byId("authForgot").addEventListener("click", function() {
-        showMessage("Password reset isn't available yet.", "info");
-    });
-
-    document.querySelectorAll(".auth-social-btn").forEach(button => {
-        button.addEventListener("click", function() {
-            showMessage(this.dataset.provider + " sign-in isn't available yet.", "info");
-        });
-    });
-
-    // Remove the red border as soon as the person starts fixing a field
-    form.addEventListener("input", function(event) {
-        event.target.removeAttribute("aria-invalid");
-    });
-
-
-    // ---------- Sign Up ----------
-
-    async function handleSignUp(name, email, password) {
-
-        const problems = getPasswordProblems(password);
-
-        if (problems.length > 0) {
-            return fail("Password needs " + problems.join(", ") + ".", passwordInput);
-        }
-
-        const users = getAuthUsers();
-
-        if (users.some(user => user.email === email)) {
-            return fail("An account with this email already exists. Try logging in.", emailInput);
-        }
-
-        const salt = makeSalt();
-
-        users.push({
-            fullName: name,
-            email: email,
-            salt: salt,
-            hash: await hashPassword(password, salt)
-        });
-
-        saveAuthUsers(users);
-
-        // Go back to the Login form with the email filled in
-        nameInput.value = "";
-        passwordInput.value = "";
-        setMode("login");
-        emailInput.value = email;
-        setBusy(false);
-        showMessage("Account created! Please log in.", "success");
-        passwordInput.focus();
-
-    }
-
-
-    // ---------- Login ----------
-
-    async function handleLogin(email, password) {
-
-        const user = getAuthUsers().find(item => item.email === email);
-
-        const passwordOk = user &&
-            (await hashPassword(password, user.salt)) === user.hash;
-
-        // Same message for "no such email" and "wrong password"
-        if (!passwordOk) {
-            return fail("Incorrect email or password.", passwordInput);
-        }
-
-        setCurrentUser(user, remember.checked);
-
-        const firstName = (user.fullName || "").split(" ")[0];
-
-        showMessage(
-            "Welcome back" + (firstName ? ", " + firstName : "") +
-            "! Taking you to the movies...",
-            "success"
-        );
-
-        setTimeout(function() {
-            window.location.href = "home.html";
-        }, 900);
-
-    }
-
-
-    // ---------- Submit (button click OR pressing Enter) ----------
-
-    form.addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        clearMessage();
-        clearInvalid();
-
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim().toLowerCase();
-        const password = passwordInput.value;
-
-        if (mode === "signup" && !name) {
-            return fail("Please enter your full name.", nameInput);
-        }
-
-        if (!email || !emailInput.checkValidity()) {
-            return fail("Please enter a valid email address.", emailInput);
-        }
-
-        if (!password) {
-            return fail("Please enter your password.", passwordInput);
-        }
-
-        setBusy(true);
-
-        try {
-
-            if (mode === "signup") {
-                await handleSignUp(name, email, password);
-            } else {
-                await handleLogin(email, password);
-            }
-
-        } catch (error) {
-
-            console.error("Login error:", error);
-
-            fail("Something went wrong. Please try again.");
-
-        }
-
-    });
-
-
-    // login.html#signup opens the Sign Up form directly
-    setMode(window.location.hash === "#signup" ? "signup" : "login");
-
+  localStorage.setItem("currentUser", JSON.stringify(matchedUser));
+  window.location.href = "index.html"; // ប្តូរទៅឈ្មោះ file ទំព័រ website របស់អ្នក ឧទាហរណ៍ "home.html"
 }
 
-initNavAuthButton();
-initAuthPage();
-
-
-function initNavScrollCenter() {
-
-    const navLinks = document.querySelectorAll(".navbar nav a");
-
-    if (navLinks.length === 0) return;
-
-    navLinks.forEach(link => {
-
-        link.addEventListener("click", function(event) {
-
-            event.preventDefault();
-
-            const hash = this.getAttribute("href");
-
-            // "Home" link -> scroll back to the top
-            if (!hash || hash === "#") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                return;
-            }
-
-            const target = document.querySelector(hash);
-
-            if (!target) return;
-
-            // If a genre filter or search is hiding the sections,
-            // go back to "All" first so the section is visible again
-            if (target.offsetParent === null) {
-                document
-                    .querySelector('.genre-card[data-genre="All"]')
-                    ?.click();
-            }
-
-            const headerHeight = navbar ? navbar.offsetHeight : 75;
-            const visibleHeight = window.innerHeight - headerHeight;
-            const rect = target.getBoundingClientRect();
-
-            // Centered in the space under the navbar.
-            // If the section is taller than the screen, align it
-            // just under the navbar instead.
-            const gap = rect.height < visibleHeight
-                ? (visibleHeight - rect.height) / 2
-                : 10;
-
-            const top = window.scrollY + rect.top - headerHeight - gap;
-
-            window.scrollTo({
-                top: Math.max(0, top),
-                behavior: "smooth"
-            });
-
-        });
-
-    });
-
+function exploreClick() {
+  showFormAlert("សូម Login ជាមុនសិនដើម្បីទស្សនាភាពយន្ត!", false);
 }
 
-initNavScrollCenter();
+function showUnavailable(event, type) {
+  if (event) event.preventDefault();
+
+  const messages = {
+    facebook: "Facebook sign-in isn't available yet.",
+    google: "Google sign-in isn't available yet.",
+    apple: "Apple sign-in isn't available yet.",
+    forgot: "Forgot password isn't available yet.",
+  };
+
+  showFormAlert(messages[type] || "This feature isn't available yet.", false);
+}
