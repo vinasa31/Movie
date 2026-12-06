@@ -841,20 +841,3 @@ function handleFormSubmit(event) {
   localStorage.setItem("currentUser", JSON.stringify(matchedUser));
   window.location.href = "index.html"; 
 }
-
-function exploreClick() {
-  showFormAlert("Please login first to watch movies!", false);
-}
-
-function showUnavailable(event, type) {
-  if (event) event.preventDefault();
-
-  const messages = {
-    facebook: "Facebook sign-in isn't available yet.",
-    google: "Google sign-in isn't available yet.",
-    apple: "Apple sign-in isn't available yet.",
-    forgot: "Forgot password isn't available yet.",
-  };
-
-  showFormAlert(messages[type] || "This feature isn't available yet.", false);
-}
