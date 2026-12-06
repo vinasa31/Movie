@@ -16,17 +16,18 @@ body {
   background-color: transparent;
 }
 
-/* ផ្នែក Header ខាងលើ */
+/* Header  */
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 50px;
+  padding: 18px 55px;
   min-height: 70px;
+  padding-right:7px;
 }
 
 .logo {
-  order: 1; /* ដាក់នៅខាងឆ្វេង */
+  order: 1;
   float: none;
   font-size: 24px;
   font-weight: bold;
@@ -35,11 +36,13 @@ body {
 }
 
 .menu {
-  order: 2; /* ដាក់នៅចំកណ្ដាល */
+  order: 2; 
   display: flex;
   align-items: center;
   gap: 28px;
-  margin-top: 4px; /* សារ៉េលេខនេះឡើង-ចុះ ដើម្បីទម្លាក់ចុះក្រោម ឬឡើងលើ */
+  margin-top: 4px; 
+  /* margin-left:auto; */
+  margin-right: -80px;
 }
 
 .home-link {
@@ -51,15 +54,18 @@ body {
 }
 
 .home-link:hover {
-  color: #38e48e;
+  color: #00cc99;
 }
 
 .nav-buttons {
-  order: 3; /* ដាក់នៅខាងស្ដាំ */
+  order: 3; 
   float: none;
   display: flex;
   align-items: center;
   gap: 10px;
+
+  margin-right: 0;
+  padding-right:0;
 }
 
 .btn-login-nav {
@@ -75,13 +81,13 @@ body {
 }
 
 .box-icon {
-  /* position: relative; */
+  
   width: 76px;
   height: 76px;
   border-radius: 50%;
   background-color: rgba(56, 228, 142, 0.16);
   border: 1px solid rgba(56, 228, 142, 0.45);
-  color: #38e48e;
+  color: #00cc99;
   font-size: 34px;
   display: flex;
   align-items: center;
@@ -95,7 +101,7 @@ body {
 }
 
 .logo span {
-  color: #38e48e;
+  color: #00cc99;
 }
 
 .nav-buttons {
@@ -112,7 +118,7 @@ body {
   height: 40px;
   background-color: transparent;
   color: #ffffff;
-  border: 1px solid #38e48e;
+  border: 1px solid #00cc99;
   padding: 8px 22px;
   border-radius: 30px;
   cursor: pointer;
@@ -124,14 +130,13 @@ body {
   margin-right: 10px;
 }
 
-/* ពេលប៊ូតុងណាមួយត្រូវបានជ្រើសរើស (Active) នឹងចេញពណ៌បៃតង */
+
 .btn-login-nav.active,
 .btn-signup-nav.active {
-  background-color: #38e48e;
-  color: #ffffff; /* ឬប្តូរជា #000000 បើចង់បានអក្សរខ្មៅលើពណ៌បៃតង */
+  background-color: #00cc99;
+  color: #ffffff;
 }
 
-/* ផ្នែកកណ្តាល */
 .main-container {
   width: 1200px;
   margin: 45px auto;
@@ -164,7 +169,7 @@ body {
 }
 
 .left-text h1 span {
-  color: #38e48e;
+  color: #00cc99;
 }
 
 .left-text p {
@@ -176,7 +181,7 @@ body {
 }
 
 .btn-explore {
-  background-color: #38e48e;
+  background-color: #00cc99;
   color: #ffffff;
   border: none;
   padding: 16px 32px;
@@ -192,7 +197,7 @@ body {
   background-color: #40fc9e;
 }
 
-/* ប្រអប់ជូនដំណឹងនៅខាងក្នុង Form លើប៊ូតុង Login */
+
 .feature-alert {
   position: relative;
   width: 100%;
@@ -214,7 +219,6 @@ body {
   transform: translateY(4px);
 }
 
-/* ប្រអប់ Login */
 .login-box {
   width: 470px;
   background-color: rgba(19, 21, 34, 0.92);
@@ -273,16 +277,14 @@ body {
 
 .input-group input:focus {
   outline: none;
-  border-color: #38e48e;
+  border-color: #00cc99;
 }
 
-/* ពណ៌ក្រហមតាម Border ពេលវាយខុស ឬទុកទំនេរ */
 .input-group input.error {
   border-color: #ff4d4f;
   background-color: rgba(255, 77, 79, 0.08);
 }
 
-/* សារប្រាប់កំហុសនៅខាងក្រោមប្រអប់ */
 .error-msg {
   display: block;
   color: #ff4d4f;
@@ -325,7 +327,7 @@ body {
 }
 
 .remember input[type="checkbox"] {
-  accent-color: #38e48e;
+  accent-color: #00cc99;
   margin-left: -163px;
   vertical-align: middle;
   color: #d1d3e0;
@@ -341,7 +343,7 @@ body {
 
 .forgot {
   float: right;
-  color: #38e48e;
+  color: #00cc99;
   text-decoration: none;
 }
 
@@ -353,7 +355,7 @@ body {
 .btn-submit {
   width: 100%;
   padding: 15px;
-  background-color: #38e48e;
+  background-color: #00cc99;
   color: #ffffff;
   border: none;
   border-radius: 10px;
@@ -406,7 +408,7 @@ body {
 }
 
 .social-btn:hover {
-  border-color: #38e48e;
+  border-color: #00cc99;
 }
 
 .socialfb-icon {
@@ -417,7 +419,6 @@ body {
   margin-right: 1px;
 }
 
-/* កំណត់ទំហំ Icon Apple ឲ្យស្មើនឹងរូបភាពខាងលើ */
 .social-btn .fa-apple {
   font-size: 21px;
   color: #ffffff;
@@ -441,7 +442,7 @@ body {
 }
 
 .signup-link a {
-  color: #38e48e;
+  color: #00cc99;
   font-weight: bold;
   text-decoration: none;
 }
@@ -502,19 +503,28 @@ body {
 
 @media (max-width: 768px) {
   .navbar {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     height: auto;
     min-height: auto;
     padding: 12px 16px;
-    gap: 10px;
+    row-gap: 10px;
   }
 
   .logo {
+    order: 1;
     font-size: 20px;
+    margin: 0;
   }
 
   .nav-buttons {
-    gap: 6px;
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
   }
 
   .btn-login-nav,
@@ -523,19 +533,24 @@ body {
     height: 34px;
     padding: 6px 14px;
     font-size: 12px;
+    margin: 0;
   }
 
   .menu {
     order: 3;
     width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 12px;
-    margin-top: 6px;
+    padding-bottom: 4px;
+    margin-top: 2px;
   }
 
   .home-link {
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .main-container {
@@ -564,9 +579,276 @@ body {
   .login-box h2 {
     font-size: 26px;
   }
+  .login-options {
+    width: 100% !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .remember {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .remember input[type="checkbox"] {
+    margin-left: 0 !important;
+    margin-right: 6px !important;
+  }
+
+  .remember label {
+    margin-left: 0 !important;
+    margin-right: 6px !important;
+    margin: 0 6px 0 0 !important;
+    padding: 0 !important;
+  }
 
   .social-btn {
     width: 100%;
     margin: 4px 0;
   }
+}
+
+@media (max-width: 768px) {
+
+  .navbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .logo {
+    order: 1;
+    flex: 0 0 auto;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .menu {
+    order: 2;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-link {
+    flex: 0 0 auto;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-buttons {
+    order: 3;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .btn-login-nav,
+  .btn-signup-nav {
+    width: auto;
+    height: 34px;
+    padding: 6px 11px;
+    margin: 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  #login-options.options {
+    width: 100%;
+    height: auto;
+    min-height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 22px;
+  }
+
+  .remember {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .remember input[type="checkbox"] {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0 6px 0 0;
+    transform: none;
+  }
+
+  .remember span,
+  .forgot span {
+    display: inline;
+    transform: none;
+  }
+
+  .forgot {
+    float: none;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .social-btn {
+    width: 31.5%;
+    margin: 0 1px;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .menu {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .home-link {
+    font-size: 11px;
+  }
+
+  .btn-login-nav,
+  .btn-signup-nav {
+    height: 32px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .login-box {
+    width: 100%;
+    padding: 24px 14px;
+  }
+
+  #login-options.options {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .forgot {
+    font-size: 12px;
+  }
+
+  .social-btn {
+    font-size: 11px;
+  }
+
+  .social-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+  }
+
+  .socialfb-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .social-btn .fa-apple {
+    font-size: 17px;
+    margin-right: 2px;
+  }
+}
+
+/* Fix Remember me and Forgot password alignment */
+#login-options.options {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#login-options .remember {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+#login-options .remember input[type="checkbox"] {
+    margin: 0 6px 0 0 !important;
+    transform: none !important;
+    flex-shrink: 0;
+}
+
+#login-options .remember span,
+#login-options .forgot span {
+    transform: none !important;
+}
+
+#login-options .forgot {
+    float: none !important;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        order: 1;
+        float: none;
+    }
+
+    .nav-buttons {
+        order: 2;
+        float: none;
+        width: auto;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 12px 0 0;
+        gap: 20px;
+        overflow: visible;
+    }
 }

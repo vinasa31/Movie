@@ -3,18 +3,18 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MovieFlix - Login</title>
+  <title>TRIOFLEX</title>
   <link rel="stylesheet" href="STYLE/style2.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
 
-  <!-- របារខាងលើ -->
-  <div class="navbar">
 
+  <div class="navbar">
+  
     <div class="menu">
       <a href="" class="home-link">Home</a>
       <a href="" class="home-link">Trending</a>
@@ -29,24 +29,20 @@
     </div>
   </div>
 
-  <!-- ផ្នែកកណ្តាល -->
-  <div class="main-container">
 
-    <!-- អក្សរខាងឆ្វេង -->
+  <div class="main-container">
     <div class="left-text">
       <h1>Watch Your<br>Favorite <span>Movies</span><br></h1>
       <p>Stream thousands of movies and TV shows <br> anywhere, anytime.</p>
-      <button class="btn-explore" onclick="exploreClick()"> Explore Now</button>
+      <button class="btn-explore" onclick="exploreClick()">▶ Explore Now</button>
     </div>
 
-    <!-- ប្រអប់ Login / Sign Up -->
     <div class="login-box">
       <div class="box-icon"><i class="fa-solid fa-film"></i></div>
       <h2 class="login" id="form-title">Login</h2>
       <p class="subtitle" id="form-subtitle">Welcome back! Please login to continue.</p>
 
       <form id="auth-form" novalidate onsubmit="handleFormSubmit(event)">
-        <!-- ប្រអប់ឈ្មោះ (លាក់ទុកពេលនៅផ្ទាំង Login) -->
         <div class="input-group" id="name-group" style="display: none;">
           <i class="fa-regular fa-user"></i>
           <input type="text" id="username" placeholder=" Full Name">
@@ -71,12 +67,11 @@
 
         <div class="options" id="login-options">
           <label class="remember">
-            <input type="checkbox" checked> <span>Remember me</span>
+            <input type="checkbox" checked> <span>Remember me</span> 
           </label>
           <a href="#" class="forgot" onclick="showUnavailable(event, 'forgot')"><span>Forgot password?</span></a>
         </div>
 
-        <!-- ប្រអប់ជូនដំណឹងនៅខាងក្នុង Form លើប៊ូតុង Login -->
         <div id="feature-alert" class="feature-alert" style="display: none;">
           <span id="feature-alert-text"></span>
         </div>
@@ -88,15 +83,12 @@
 
       <div class="social-buttons">
         <a href="#" class="social-btn" onclick="showUnavailable(event, 'google')">
-          <img
-            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/3840px-Google_%22G%22_logo.svg.png"
-            alt="Google Logo" class="social-icon">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/3840px-Google_%22G%22_logo.svg.png" alt="Google Logo" class="social-icon">
           <span class="text">Google</span>
         </a>
 
         <a href="#" class="social-btn" onclick="showUnavailable(event, 'facebook')">
-          <img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook Logo"
-            class="socialfb-icon">
+          <img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook Logo" class="socialfb-icon">
           <span class="text">Facebook</span>
         </a>
 
@@ -114,7 +106,7 @@
 
   </div>
 
-  <script src="JS/script.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>
