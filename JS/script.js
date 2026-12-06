@@ -622,7 +622,7 @@ function showFormAlert(message, isSuccess = false) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  // បង្ហាញ ឬលាក់ពាក្យសម្ងាត់
+
   const toggleEye = document.querySelector(".toggle-eye");
   const passwordInput = document.getElementById("password");
   const eyeIcon = document.querySelector(".fa-eye");
@@ -649,7 +649,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const emailError = document.getElementById("email-error");
   const passwordError = document.getElementById("password-error");
 
-  // លុបពណ៌ក្រហម និងសារ error ពេលកំពុងវាយអក្សរ
   [
     [usernameInput, nameError],
     [emailInput, emailError],
@@ -687,7 +686,7 @@ function clearAllErrors() {
   });
 }
 
-// ប្តូរទៅផ្ទាំង Login
+
 function showLogin() {
   isLoginMode = true;
   clearAllErrors();
@@ -714,7 +713,7 @@ function showLogin() {
   if (switchLink) switchLink.innerText = "Sign Up";
 }
 
-// ប្តូរទៅផ្ទាំង Sign Up
+
 function showSignUp() {
   isLoginMode = false;
   clearAllErrors();
@@ -741,7 +740,6 @@ function showSignUp() {
   if (switchLink) switchLink.innerText = "Login";
 }
 
-// ចុចប្តូររវាង Login និង Sign Up នៅខាងក្រោមប្រអប់
 function toggleFormMode(event) {
   if (event) event.preventDefault();
   if (isLoginMode) {
@@ -760,7 +758,6 @@ function saveUsers(users) {
   localStorage.setItem("users", JSON.stringify(users));
 }
 
-// ពេលចុចប៊ូតុង Submit
 function handleFormSubmit(event) {
   if (event) event.preventDefault();
   clearAllErrors();
@@ -779,29 +776,29 @@ function handleFormSubmit(event) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!isLoginMode && fullName === "") {
-    showFieldError(usernameInput, nameError, "សូមបញ្ចូលឈ្មោះរបស់អ្នក");
+    showFieldError(usernameInput, nameError, "Please enter your Full Name");
     hasError = true;
   }
 
   if (email === "") {
-    showFieldError(emailInput, emailError, "សូមបញ្ចូលអ៊ីមែល (Email)");
+    showFieldError(emailInput, emailError, "Please enter your Email");
     hasError = true;
   } else if (!emailPattern.test(email)) {
-    showFieldError(emailInput, emailError, "ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវទេ");
+    showFieldError(emailInput, emailError, "Email format is invalid");
     hasError = true;
   }
 
   const pwErrors = [];
-  if (password.length < 8) pwErrors.push("យ៉ាងហោចណាស់ ៨ តួអក្សរ");
-  if (!/[A-Za-z]/.test(password)) pwErrors.push("មានអក្សរ (A-Z / a-z)");
-  if (!/[0-9]/.test(password)) pwErrors.push("មានលេខ (0-9)");
-  if (!/[^A-Za-z0-9]/.test(password)) pwErrors.push("មានសញ្ញាពិសេស (@, #, $, !)");
+  if (password.length < 8) pwErrors.push("Atleast 8 characters");
+  if (!/[A-Za-z]/.test(password)) pwErrors.push("Must contain a letter (A-Z / a-z)");
+  if (!/[0-9]/.test(password)) pwErrors.push("Must contain a number (0-9)");
+  if (!/[^A-Za-z0-9]/.test(password)) pwErrors.push("Must contain a special character (@, #, $, !)");
 
   if (password === "") {
-    showFieldError(passwordInput, passwordError, "សូមបញ្ចូលពាក្យសម្ងាត់ (Password)");
+    showFieldError(passwordInput, passwordError, "Please enter your Password");
     hasError = true;
   } else if (pwErrors.length > 0) {
-    showFieldError(passwordInput, passwordError, "ពាក្យសម្ងាត់ត្រូវ៖ " + pwErrors.join(", "));
+    showFieldError(passwordInput, passwordError, "Password requirements: " + pwErrors.join(", "));
     hasError = true;
   }
 
@@ -814,7 +811,7 @@ function handleFormSubmit(event) {
     });
 
     if (exists) {
-      showFieldError(emailInput, emailError, "Email នេះមានគណនីរួចហើយ!");
+      showFieldError(emailInput, emailError, "Email is already in already registered!");
       return;
     }
 
@@ -827,7 +824,7 @@ function handleFormSubmit(event) {
 
     if (passwordInput) passwordInput.value = "";
     showLogin();
-    showFormAlert("Sign Up បានជោគជ័យ! សូមបញ្ចូលគណនីដើម្បី Login។", true);
+    showFormAlert("Sign Up successful! Please login.", true);
     return;
   }
 
@@ -837,16 +834,16 @@ function handleFormSubmit(event) {
   });
 
   if (!matchedUser) {
-    showFieldError(passwordInput, passwordError, "Email ឬ Password មិនត្រឹមត្រូវទេ!");
+    showFieldError(passwordInput, passwordError, "Email or Password is incorrect!");
     return;
   }
 
   localStorage.setItem("currentUser", JSON.stringify(matchedUser));
-  window.location.href = "index.html"; // ប្តូរទៅឈ្មោះ file ទំព័រ website របស់អ្នក ឧទាហរណ៍ "home.html"
+  window.location.href = "index.html"; 
 }
 
 function exploreClick() {
-  showFormAlert("សូម Login ជាមុនសិនដើម្បីទស្សនាភាពយន្ត!", false);
+  showFormAlert("Please login first to watch movies!", false);
 }
 
 function showUnavailable(event, type) {
